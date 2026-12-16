@@ -45,13 +45,74 @@
 
   <ul *ngIf="orders.length" class="order-list">
     <li *ngFor="let order of orders" class="order-list__item">
-      <div>
-        <strong>{{ order.item }}</strong>
-        <span>{{ order.customerName }} · Qty {{ order.quantity }}</span>
-      </div>
-      <time [attr.datetime]="order.createdAt">
-        {{ order.createdAt | date: 'medium' }}
-      </time>
+      <form
+        *ngIf="editingOrderId === order.id; else orderDetails"
+        class="order-edit-form"
+        #editForm="ngForm"
+        (ngSubmit)="updateOrder(order.id)"
+      >
+        <label>
+          Customer
+          <input
+            name="editCustomerName"
+            [(ngModel)]="editInput.customerName"
+            required
+          />
+        </label>
+        <label>
+          Item
+          <input name="editItem" [(ngModel)]="editInput.item" required />
+        </label>
+        <label class="order-edit-form__quantity">
+          Qty
+          <input
+            name="editQuantity"
+            type="number"
+            min="1"
+            step="1"
+            [(ngModel)]="editInput.quantity"
+            required
+          />
+        </label>
+        <div class="order-list__actions">
+          <button type="submit" [disabled]="editForm.invalid || saving">
+            {{ saving ? 'Saving…' : 'Save' }}
+          </button>
+          <button type="button" class="button-secondary" (click)="cancelEditing()">
+            Cancel
+          </button>
+        </div>
+      </form>
+
+      <ng-template #orderDetails>
+        <div class="order-list__details">
+          <div class="order-list__summary">
+            <strong>{{ order.item }}</strong>
+            <span>{{ order.customerName }} · Qty {{ order.quantity }}</span>
+          </div>
+          <time [attr.datetime]="order.createdAt">
+            {{ order.createdAt | date: 'medium' }}
+          </time>
+          <div class="order-list__actions">
+            <button
+              type="button"
+              class="button-secondary"
+              [disabled]="saving || deletingOrderId !== null"
+              (click)="startEditing(order)"
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              class="button-danger"
+              [disabled]="saving || deletingOrderId !== null"
+              (click)="deleteOrder(order.id)"
+            >
+              {{ deletingOrderId === order.id ? 'Deleting…' : 'Delete' }}
+            </button>
+          </div>
+        </div>
+      </ng-template>
     </li>
   </ul>
 </section>

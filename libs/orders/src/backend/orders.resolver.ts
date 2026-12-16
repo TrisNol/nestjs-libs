@@ -1,5 +1,9 @@
-import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { CreateOrderInputModel, OrderModel } from './order.model';
+import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
+import {
+  CreateOrderInputModel,
+  OrderModel,
+  UpdateOrderInputModel,
+} from './order.model';
 import { OrdersService } from './orders.service';
 
 @Resolver(() => OrderModel)
@@ -17,5 +21,19 @@ export class OrdersResolver {
     input: CreateOrderInputModel,
   ): OrderModel {
     return this.ordersService.createOrder(input);
+  }
+
+  @Mutation(() => OrderModel)
+  updateOrder(
+    @Args('id', { type: () => ID }) id: string,
+    @Args('input', { type: () => UpdateOrderInputModel })
+    input: UpdateOrderInputModel,
+  ): OrderModel {
+    return this.ordersService.updateOrder(id, input);
+  }
+
+  @Mutation(() => OrderModel)
+  deleteOrder(@Args('id', { type: () => ID }) id: string): OrderModel {
+    return this.ordersService.deleteOrder(id);
   }
 }

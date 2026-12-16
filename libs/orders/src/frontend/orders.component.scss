@@ -106,9 +106,74 @@
   border-top: 1px solid #e8edf3;
 }
 
-.order-list__item div {
+.order-list__details,
+.order-list__summary {
   display: grid;
   gap: 0.3rem;
+}
+
+.order-list__details {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.order-list__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.order-edit-form {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr 5rem auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.order-edit-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: #36445a;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.order-edit-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.order-list__actions button {
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: #2857c5;
+  color: white;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.order-list__actions .button-secondary {
+  background: #e8edf3;
+  color: #36445a;
+}
+
+.order-list__actions .button-danger {
+  background: #a3261d;
+}
+
+.order-list__actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .order-list__item span,
@@ -129,5 +194,22 @@
   .order-list__item {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .order-list__details,
+  .order-edit-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .order-list__details time {
+    grid-column: 1 / -1;
+  }
+
+  .order-edit-form__quantity {
+    grid-column: 1;
+  }
+
+  .order-edit-form .order-list__actions {
+    grid-column: 1 / -1;
   }
 }

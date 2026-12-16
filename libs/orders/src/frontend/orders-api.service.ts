@@ -1,52 +1,43 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
+import { PlatformGraphqlClient } from '@workspace/platform/frontend';
 import {
   CREATE_ORDER_MUTATION,
   CreateOrderRequest,
+  DELETE_ORDER_MUTATION,
   Order,
   ORDERS_QUERY,
-} from '../contracts';
-
-interface GraphqlResponse<T> {
-  data?: T;
-  errors?: Array<{ message: string }>;
-}
+  UPDATE_ORDER_MUTATION,
+  UpdateOrderRequest,
+} from '@workspace/orders/contracts';
 
 @Injectable({ providedIn: 'root' })
 export class OrdersApiService {
-  constructor(private readonly http: HttpClient) {}
+  constructor(private readonly graphql: PlatformGraphqlClient) {}
 
   getOrders(): Observable<Order[]> {
-    return this.request<{ orders: Order[] }>(ORDERS_QUERY).pipe(
+    return this.graphql.request<{ orders: Order[] }>(ORDERS_QUERY).pipe(
       map((data) => data.orders),
     );
   }
 
   createOrder(input: CreateOrderRequest): Observable<Order> {
-    return this.request<{ createOrder: Order }>(CREATE_ORDER_MUTATION, {
-      input,
-    }).pipe(map((data) => data.createOrder));
+    return this.graphql
+      .request<{ createOrder: Order }>(CREATE_ORDER_MUTATION, { input })
+      .pipe(map((data) => data.createOrder));
   }
 
-  private request<T>(
-    query: string,
-    variables?: Record<string, unknown>,
-  ): Observable<T> {
-    return this.http
-      .post<GraphqlResponse<T>>('http://localhost:3000/graphql', { query, variables })
-      .pipe(
-        map((response) => {
-          if (response.errors?.length) {
-            throw new Error(
-              response.errors.map((error) => error.message).join('; '),
-            );
-          }
-          if (!response.data) {
-            throw new Error('The orders API returned no data.');
-          }
-          return response.data;
-        }),
-      );
+  updateOrder(id: string, input: UpdateOrderRequest): Observable<Order> {
+    return this.graphql
+      .request<{ updateOrder: Order }>(UPDATE_ORDER_MUTATION, { id, input })
+      .pipe(map((data) => data.updateOrder));
+  }
+
+  deleteOrder(id: string): Observable<string> {
+    return this.graphql
+      .request<{ deleteOrder: Pick<Order, 'id'> }>(DELETE_ORDER_MUTATION, {
+        id,
+      })
+      .pipe(map((data) => data.deleteOrder.id));
   }
 }

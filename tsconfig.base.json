@@ -39,6 +39,12 @@
       "@org/nestjs-typeorm-transactional": [
         "libs/nestjs-typeorm-transactional/src/index.ts"
       ],
+      "@workspace/platform/backend": [
+        "libs/platform/src/backend/index.ts"
+      ],
+      "@workspace/platform/frontend": [
+        "libs/platform/src/frontend/index.ts"
+      ],
       "@workspace/orders/frontend": [
         "libs/orders/src/frontend/index.ts"
       ],

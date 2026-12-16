@@ -8,10 +8,10 @@ import { McpServerModule } from '@org/mcp-server';
 import { NestJSTypeormTransactionalModule } from '@org/nestjs-typeorm-transactional';
 import { ContextualLoggingModule } from '@org/contextual-logging'
 import { InMemoryBufferStorage, BufferedMqttAdapterModule } from '@org/buffered-mqtt-adapter';
-import { EventEmitterModule } from '@nestjs/event-emitter';
 import { GraphqlModule } from './graphql/graphql.module';
 import { AnotherTool, HeresyTool } from './mcp-example.service';
 import { OrdersBackendModule } from '@workspace/orders/backend';
+import { PlatformBackendModule } from '@workspace/platform/backend';
 
 @Module({
   imports: [
@@ -28,7 +28,7 @@ import { OrdersBackendModule } from '@workspace/orders/backend';
       },
       new InMemoryBufferStorage()
     ),
-    EventEmitterModule.forRoot(),
+    PlatformBackendModule,
     EntitiesModule,
     OrdersBackendModule,
     NestJSTypeormTransactionalModule,

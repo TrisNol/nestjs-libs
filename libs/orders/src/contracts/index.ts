@@ -12,6 +12,12 @@ export interface CreateOrderRequest {
   quantity: number;
 }
 
+export interface UpdateOrderRequest {
+  customerName: string;
+  item: string;
+  quantity: number;
+}
+
 export const ORDERS_QUERY = `
   query Orders {
     orders {
@@ -32,6 +38,26 @@ export const CREATE_ORDER_MUTATION = `
       item
       quantity
       createdAt
+    }
+  }
+`;
+
+export const UPDATE_ORDER_MUTATION = `
+  mutation UpdateOrder($id: ID!, $input: UpdateOrderInput!) {
+    updateOrder(id: $id, input: $input) {
+      id
+      customerName
+      item
+      quantity
+      createdAt
+    }
+  }
+`;
+
+export const DELETE_ORDER_MUTATION = `
+  mutation DeleteOrder($id: ID!) {
+    deleteOrder(id: $id) {
+      id
     }
   }
 `;
