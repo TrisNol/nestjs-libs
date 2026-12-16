@@ -18,6 +18,13 @@ test('generates, type-checks and lints a domain in an Nx workspace', () => {
     ]) {
       fs.copyFileSync(path.join(root, file), path.join(workspace, file));
     }
+    const tsconfigPath = path.join(workspace, 'tsconfig.base.json');
+    const tsconfig = JSON.parse(fs.readFileSync(tsconfigPath, 'utf8'));
+    for (const part of ['frontend', 'backend', 'contracts']) {
+      delete tsconfig.compilerOptions.paths[`@workspace/orders/${part}`];
+    }
+    fs.writeFileSync(tsconfigPath, JSON.stringify(tsconfig, null, 2));
+
     fs.cpSync(path.join(root, 'tools'), path.join(workspace, 'tools'), {
       recursive: true,
     });
@@ -33,12 +40,18 @@ test('generates, type-checks and lints a domain in an Nx workspace', () => {
       encoding: 'utf8',
       stdio: 'pipe',
     };
-    const nx = (...args) =>
-      execFileSync(
-        process.execPath,
-        [path.join(root, 'node_modules/nx/bin/nx.js'), ...args],
-        options,
-      );
+    const nx = (...args) => {
+      try {
+        return execFileSync(
+          process.execPath,
+          [path.join(root, 'node_modules/nx/bin/nx.js'), ...args],
+          options,
+        );
+      } catch (error) {
+        error.message += `\n${error.stdout || ''}${error.stderr || ''}`;
+        throw error;
+      }
+    };
     nx('generate', '@workspace/plugin:domain', 'orders');
 
     const frontend = path.join(workspace, 'libs/orders/src/frontend/index.ts');
