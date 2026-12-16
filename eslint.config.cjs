@@ -8,6 +8,8 @@ module.exports = [
   {
     ignores: [
       '**/dist',
+      'docs/.vitepress/cache/',
+      'docs/.vitepress/dist/',
       '**/vite.config.*.timestamp*',
       '**/vitest.config.*.timestamp*',
     ],
