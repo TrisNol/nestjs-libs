@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -10,6 +11,7 @@ import {
 } from '@workspace/orders/contracts';
 import {
   ORDER_CREATED_EVENT,
+  ORDER_CUSTOMER_ASSIGNED_EVENT,
   ORDER_DELETED_EVENT,
   ORDER_UPDATED_EVENT,
 } from './orders.events';
@@ -26,11 +28,34 @@ export class OrdersService {
     return [...this.orders];
   }
 
+  getOrdersByCustomerId(customerId: string): OrderModel[] {
+    return this.orders.filter((order) => order.customerId === customerId);
+  }
+
+  getOrderById(id: string): OrderModel {
+    return this.findOrder(id);
+  }
+
+  assignCustomer(orderId: string, customerId: string): OrderModel {
+    const order = this.findOrder(orderId);
+    if (order.customerId && order.customerId !== customerId) {
+      throw new ConflictException('This order is already assigned to a customer.');
+    }
+    if (order.customerId === customerId) {
+      return order;
+    }
+
+    order.customerId = customerId;
+    this.events.publish(ORDER_CUSTOMER_ASSIGNED_EVENT, { order, customerId });
+    return order;
+  }
+
   createOrder(input: CreateOrderRequest): OrderModel {
     const validInput = this.validateInput(input);
 
     const order: OrderModel = {
       id: String(this.nextId++),
+      customerId: null,
       ...validInput,
       createdAt: new Date().toISOString(),
     };

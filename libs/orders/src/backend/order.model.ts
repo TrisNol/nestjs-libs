@@ -10,6 +10,9 @@ export class OrderModel implements Order {
   @Field(() => ID)
   id!: string;
 
+  @Field(() => ID, { nullable: true })
+  customerId!: string | null;
+
   @Field()
   customerName!: string;
 

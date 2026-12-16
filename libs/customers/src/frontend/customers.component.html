@@ -1,0 +1,98 @@
+<section class="customers" aria-labelledby="customers-title">
+  <header class="customers__header">
+    <div>
+      <p class="customers__eyebrow">Customers</p>
+      <h2 id="customers-title">Customer directory</h2>
+    </div>
+    <span>{{ customers.length }} total</span>
+  </header>
+
+  <form
+    class="customer-form"
+    #customerForm="ngForm"
+    (ngSubmit)="createCustomer()"
+  >
+    <label>
+      Name
+      <input
+        name="name"
+        [(ngModel)]="customerInput.name"
+        autocomplete="name"
+        required
+      />
+    </label>
+    <label>
+      Email
+      <input
+        name="email"
+        type="email"
+        [(ngModel)]="customerInput.email"
+        autocomplete="email"
+        required
+      />
+    </label>
+    <button type="submit" [disabled]="customerForm.invalid || saving">
+      {{ saving ? 'Adding…' : 'Add customer' }}
+    </button>
+  </form>
+
+  <p *ngIf="error" class="customers__error" role="alert">{{ error }}</p>
+  <p *ngIf="loading" class="customers__message">Loading customers…</p>
+  <p *ngIf="!loading && !customers.length" class="customers__message">
+    No customers yet. Add one to get started.
+  </p>
+
+  <ul *ngIf="customers.length" class="customer-list">
+    <li *ngFor="let customer of customers" class="customer-card">
+      <header class="customer-card__header">
+        <div>
+          <strong>{{ customer.name }}</strong>
+          <span>{{ customer.email }}</span>
+        </div>
+        <time [attr.datetime]="customer.createdAt">
+          {{ customer.createdAt | date: 'mediumDate' }}
+        </time>
+      </header>
+
+      <section class="customer-orders" [attr.aria-label]="'Orders for ' + customer.name">
+        <h3>Orders ({{ customer.orders.length }})</h3>
+        <ul *ngIf="customer.orders.length" class="customer-orders__list">
+          <li *ngFor="let order of customer.orders">
+            <span>{{ order.item }} · Qty {{ order.quantity }}</span>
+            <small>{{ order.customerName }}</small>
+          </li>
+        </ul>
+        <p *ngIf="!customer.orders.length" class="customers__message">
+          No orders linked to this customer.
+        </p>
+
+        <form
+          *ngIf="unassignedOrders.length"
+          class="link-order-form"
+          #linkForm="ngForm"
+          (ngSubmit)="linkOrderToCustomer(customer.id)"
+        >
+          <label>
+            Link an existing order
+            <select
+              [name]="'order-' + customer.id"
+              [(ngModel)]="selectedOrderIds[customer.id]"
+              required
+            >
+              <option value="">Choose an order</option>
+              <option *ngFor="let order of unassignedOrders" [value]="order.id">
+                {{ order.item }} · {{ order.customerName }} · Qty {{ order.quantity }}
+              </option>
+            </select>
+          </label>
+          <button
+            type="submit"
+            [disabled]="linkForm.invalid || linkingCustomerId !== null || saving"
+          >
+            {{ linkingCustomerId === customer.id ? 'Linking…' : 'Link order' }}
+          </button>
+        </form>
+      </section>
+    </li>
+  </ul>
+</section>

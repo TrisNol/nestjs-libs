@@ -53,6 +53,15 @@
       ],
       "@workspace/orders/contracts": [
         "libs/orders/src/contracts/index.ts"
+      ],
+      "@workspace/customers/frontend": [
+        "libs/customers/src/frontend/index.ts"
+      ],
+      "@workspace/customers/backend": [
+        "libs/customers/src/backend/index.ts"
+      ],
+      "@workspace/customers/contracts": [
+        "libs/customers/src/contracts/index.ts"
       ]
     }
   },

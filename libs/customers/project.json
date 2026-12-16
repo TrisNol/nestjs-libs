@@ -1,0 +1,14 @@
+{
+  "name": "customers-domain",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/customers/src",
+  "projectType": "library",
+  "tags": [
+    "domain:customers"
+  ],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

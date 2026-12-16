@@ -16,7 +16,7 @@ Generate a domain as one Nx project with Angular, NestJS, and shared contract
 entry points:
 
 ```sh
-bun nx generate @workspace/plugin:domain orders
+bun run nx generate @workspace/plugin:domain orders
 ```
 
 Import its public APIs through `@workspace/orders/frontend`,

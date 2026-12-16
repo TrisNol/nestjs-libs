@@ -4,6 +4,7 @@ import { NxWelcomeComponent } from './nx-welcome.component';
 import { RouterModule } from '@angular/router';
 import { of } from 'rxjs';
 import { OrdersApiService } from '@workspace/orders/frontend';
+import { CustomersApiService } from '@workspace/customers/frontend';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
@@ -13,6 +14,14 @@ describe('AppComponent', () => {
         {
           provide: OrdersApiService,
           useValue: { getOrders: () => of([]), createOrder: () => of({}) },
+        },
+        {
+          provide: CustomersApiService,
+          useValue: {
+            getDashboard: () => of({ customers: [], orders: [] }),
+            createCustomer: () => of({}),
+            linkOrderToCustomer: () => of({}),
+          },
         },
       ],
     }).compileComponents();

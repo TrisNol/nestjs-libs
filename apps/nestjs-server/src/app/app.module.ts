@@ -11,6 +11,7 @@ import { InMemoryBufferStorage, BufferedMqttAdapterModule } from '@org/buffered-
 import { GraphqlModule } from './graphql/graphql.module';
 import { AnotherTool, HeresyTool } from './mcp-example.service';
 import { OrdersBackendModule } from '@workspace/orders/backend';
+import { CustomersBackendModule } from '@workspace/customers/backend';
 import { PlatformBackendModule } from '@workspace/platform/backend';
 
 @Module({
@@ -31,6 +32,7 @@ import { PlatformBackendModule } from '@workspace/platform/backend';
     PlatformBackendModule,
     EntitiesModule,
     OrdersBackendModule,
+    CustomersBackendModule,
     NestJSTypeormTransactionalModule,
     ContextualLoggingModule,
     GraphqlModule,
