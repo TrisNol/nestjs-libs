@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'buffered-mqtt-adapter',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',

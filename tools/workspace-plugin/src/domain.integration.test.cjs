@@ -6,12 +6,18 @@ const path = require('node:path');
 const test = require('node:test');
 
 const root = path.resolve(__dirname, '../../..');
+const nxPackagePath = require.resolve('nx/package.json');
+const nxCli = path.resolve(
+  path.dirname(nxPackagePath),
+  require(nxPackagePath).bin.nx,
+);
 
 test('generates, type-checks and lints a domain in an Nx workspace', () => {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'nx-domain-test-'));
   try {
     for (const file of [
       'package.json',
+      'bun.lockb',
       'nx.json',
       'tsconfig.base.json',
       'eslint.config.cjs',
@@ -44,7 +50,7 @@ test('generates, type-checks and lints a domain in an Nx workspace', () => {
       try {
         return execFileSync(
           process.execPath,
-          [path.join(root, 'node_modules/nx/bin/nx.js'), ...args],
+          [nxCli, ...args],
           options,
         );
       } catch (error) {
@@ -89,11 +95,12 @@ test('generates, type-checks and lints a domain in an Nx workspace', () => {
       ],
       options,
     );
-    nx('lint', 'orders-domain', '--skip-nx-cache');
+    nx('lint', 'orders-domain', '--skip-nx-cache', '--output-style=static');
 
     fs.appendFileSync(frontend, "export * from '@workspace/orders/backend';\n");
     assert.throws(
-      () => nx('lint', 'orders-domain', '--skip-nx-cache'),
+      () =>
+        nx('lint', 'orders-domain', '--skip-nx-cache', '--output-style=static'),
       (error) =>
         /workspace\/domain-boundaries/.test(error.stdout + error.stderr),
     );

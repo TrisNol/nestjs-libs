@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'mcp-server',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',

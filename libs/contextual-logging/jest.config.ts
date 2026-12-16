@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'contextual-logging',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',

@@ -3,7 +3,7 @@ import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { DeviceRepositoryService } from './entities/device/device-repository.service';
 import { LogRepositoryService } from './entities/log/log-repository.service';
 import { Transactional } from '@org/nestjs-typeorm-transactional';
-import { MQTTService } from '@org/buffered-mqtt-adapter';
+// import { MQTTService } from '@org/buffered-mqtt-adapter';
 
 import { v4 } from 'uuid';
 import { setTimeout } from 'timers/promises';

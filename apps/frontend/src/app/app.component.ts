@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { OrdersFrontendModule } from '@workspace/orders/frontend';
 import { CustomersFrontendModule } from '@workspace/customers/frontend';

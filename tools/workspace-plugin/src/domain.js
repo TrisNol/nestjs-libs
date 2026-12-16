@@ -42,7 +42,14 @@ async function domainGenerator(tree, { name }) {
     sourceRoot: `${root}/src`,
     projectType: 'library',
     tags: [`domain:${name}`],
-    targets: { lint: { executor: '@nx/eslint:lint' } },
+    targets: {
+      lint: {
+        executor: 'nx:run-commands',
+        options: {
+          command: `eslint ${root} --config ${root}/eslint.config.cjs`,
+        },
+      },
+    },
   });
   updateJson(tree, 'tsconfig.base.json', (config) => {
     config.compilerOptions.paths = { ...paths, ...aliases };

@@ -10,7 +10,9 @@ Utility libraries for [NestJS](https://docs.nestjs.com/).
 | [gql-live-query](./libs/gql-live-query/README.md) | GraphQL live queries |
 | [mcp-server](./libs/mcp-server/README.md) | Model Context Protocol server |
 
-## Domain libraries
+## The Modulith
+
+
 
 Generate a domain as one Nx project with Angular, NestJS, and shared contract
 entry points:

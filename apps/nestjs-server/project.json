@@ -6,28 +6,12 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@nx/webpack:webpack",
-      "outputs": ["{options.outputPath}"],
-      "options": {
-        "target": "node",
-        "compiler": "tsc",
-        "outputPath": "dist/apps/nestjs-server",
-        "main": "apps/nestjs-server/src/main.ts",
-        "tsConfig": "apps/nestjs-server/tsconfig.app.json",
-        "assets": ["apps/nestjs-server/src/assets"],
-        "webpackConfig": "apps/nestjs-server/webpack.config.js"
-      },
-      "configurations": {
-        "development": {},
-        "production": {}
-      }
+      "outputs": ["{workspaceRoot}/dist/apps/nestjs-server"]
     },
     "serve": {
       "executor": "@nx/js:node",
       "defaultConfiguration": "development",
-      "dependsOn": [
-        "build"
-      ],
+      "dependsOn": ["build"],
       "options": {
         "buildTarget": "nestjs-server:build",
         "runBuildTargetDependencies": false,

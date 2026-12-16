@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'nestjs-typeorm-transactional',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',

@@ -5,10 +5,9 @@
   "projectType": "library",
   "release": {
     "version": {
-      "generatorOptions": {
-        "packageRoot": "dist/{projectRoot}",
-        "currentVersionResolver": "git-tag"
-      }
+      "currentVersionResolver": "git-tag",
+      "preserveLocalDependencyProtocols": false,
+      "manifestRootsToUpdate": ["dist/{projectRoot}"]
     }
   },
   "tags": [],
@@ -18,20 +17,14 @@
     },
     "build": {
       "executor": "@nx/js:tsc",
-      "dependsOn": [
-        "install"
-      ],
-      "outputs": [
-        "{options.outputPath}"
-      ],
+      "dependsOn": ["install"],
+      "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/libs/buffered-mqtt-adapter",
         "tsConfig": "libs/buffered-mqtt-adapter/tsconfig.lib.json",
         "packageJson": "libs/buffered-mqtt-adapter/package.json",
         "main": "libs/buffered-mqtt-adapter/src/index.ts",
-        "assets": [
-          "libs/buffered-mqtt-adapter/*.md"
-        ]
+        "assets": ["libs/buffered-mqtt-adapter/*.md"]
       }
     },
     "nx-release-publish": {

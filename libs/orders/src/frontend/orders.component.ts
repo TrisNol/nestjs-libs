@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { CreateOrderRequest, Order } from '@workspace/orders/contracts';
@@ -10,6 +10,7 @@ import { OrdersApiService } from './orders-api.service';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './orders.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './orders.component.scss',
 })
 export class OrdersComponent implements OnInit {

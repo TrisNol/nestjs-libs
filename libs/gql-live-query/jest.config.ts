@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'gql-live-query',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',
