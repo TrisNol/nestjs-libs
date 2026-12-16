@@ -1,0 +1,21 @@
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { CreateOrderInputModel, OrderModel } from './order.model';
+import { OrdersService } from './orders.service';
+
+@Resolver(() => OrderModel)
+export class OrdersResolver {
+  constructor(private readonly ordersService: OrdersService) {}
+
+  @Query(() => [OrderModel])
+  orders(): OrderModel[] {
+    return this.ordersService.getOrders();
+  }
+
+  @Mutation(() => OrderModel)
+  createOrder(
+    @Args('input', { type: () => CreateOrderInputModel })
+    input: CreateOrderInputModel,
+  ): OrderModel {
+    return this.ordersService.createOrder(input);
+  }
+}

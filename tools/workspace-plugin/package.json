@@ -1,0 +1,5 @@
+{
+  "name": "@workspace/plugin",
+  "private": true,
+  "generators": "./generators.json"
+}

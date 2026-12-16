@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "title": "Domain library",
+  "description": "Create a domain library with frontend, backend, and contracts entry points.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Domain name in kebab-case.",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      }
+    }
+  },
+  "required": ["name"]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@workspace/plugin",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "tools/workspace-plugin",
+  "tags": [],
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --test tools/workspace-plugin/src/domain.test.cjs tools/eslint/domain-boundaries.test.cjs tools/workspace-plugin/src/domain.integration.test.cjs"
+      }
+    }
+  }
+}

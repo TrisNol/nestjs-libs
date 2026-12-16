@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "domain": {
+      "implementation": "./src/domain.js",
+      "schema": "./src/domain.schema.json",
+      "description": "Create a domain library with frontend, backend, and contracts entry points."
+    }
+  }
+}

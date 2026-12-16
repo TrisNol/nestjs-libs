@@ -1,0 +1,32 @@
+import { Field, ID, InputType, Int, ObjectType } from '@nestjs/graphql';
+import { CreateOrderRequest, Order } from '../contracts';
+
+@ObjectType()
+export class OrderModel implements Order {
+  @Field(() => ID)
+  id!: string;
+
+  @Field()
+  customerName!: string;
+
+  @Field()
+  item!: string;
+
+  @Field(() => Int)
+  quantity!: number;
+
+  @Field()
+  createdAt!: string;
+}
+
+@InputType('CreateOrderInput')
+export class CreateOrderInputModel implements CreateOrderRequest {
+  @Field()
+  customerName!: string;
+
+  @Field()
+  item!: string;
+
+  @Field(() => Int)
+  quantity!: number;
+}

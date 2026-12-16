@@ -11,6 +11,7 @@ import { InMemoryBufferStorage, BufferedMqttAdapterModule } from '@org/buffered-
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { GraphqlModule } from './graphql/graphql.module';
 import { AnotherTool, HeresyTool } from './mcp-example.service';
+import { OrdersBackendModule } from '@workspace/orders/backend';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { AnotherTool, HeresyTool } from './mcp-example.service';
     ),
     EventEmitterModule.forRoot(),
     EntitiesModule,
+    OrdersBackendModule,
     NestJSTypeormTransactionalModule,
     ContextualLoggingModule,
     GraphqlModule,

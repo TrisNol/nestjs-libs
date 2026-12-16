@@ -13,6 +13,9 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     bufferLogs: true
   });
+  app.enableCors({
+    origin: /^https?:\/\/(?:[a-z0-9-]+\.)*localhost(?::\d+)?$/i,
+  });
   app.useLogger(app.get(ContextLoggingService));
   const globalPrefix = 'api';
   app.setGlobalPrefix(globalPrefix);

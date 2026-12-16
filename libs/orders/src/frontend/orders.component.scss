@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  max-width: 880px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.orders {
+  padding: 1.5rem;
+  border: 1px solid #dce3ed;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(23 32 51 / 8%);
+}
+
+.orders__header,
+.order-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.orders__header h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.orders__eyebrow {
+  margin: 0 0 0.3rem;
+  color: #526179;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.orders__count {
+  color: #526179;
+  font-size: 0.9rem;
+}
+
+.order-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 5rem auto;
+  align-items: end;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.order-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: #36445a;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.order-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.order-form button {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #2857c5;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.order-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.orders__error {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #fff0ef;
+  color: #a3261d;
+}
+
+.orders__message {
+  color: #526179;
+}
+
+.order-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-list__item {
+  padding: 1rem 0;
+  border-top: 1px solid #e8edf3;
+}
+
+.order-list__item div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.order-list__item span,
+.order-list__item time {
+  color: #526179;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .order-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .order-form button {
+    grid-column: 1 / -1;
+  }
+
+  .order-list__item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

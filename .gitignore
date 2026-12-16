@@ -43,3 +43,8 @@ Thumbs.db
 
 docs/.vitepress/cache/
 docs/.vitepress/dist/
+
+.angular
+
+vite.config.*.timestamp*
+vitest.config.*.timestamp*

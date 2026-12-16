@@ -1,0 +1,57 @@
+<section class="orders" aria-labelledby="orders-title">
+  <header class="orders__header">
+    <div>
+      <p class="orders__eyebrow">Orders</p>
+      <h2 id="orders-title">Order desk</h2>
+    </div>
+    <span class="orders__count">{{ orders.length }} total</span>
+  </header>
+
+  <form class="order-form" #orderForm="ngForm" (ngSubmit)="createOrder()">
+    <label>
+      Customer
+      <input
+        name="customerName"
+        [(ngModel)]="orderInput.customerName"
+        autocomplete="name"
+        required
+      />
+    </label>
+    <label>
+      Item
+      <input name="item" [(ngModel)]="orderInput.item" required />
+    </label>
+    <label class="order-form__quantity">
+      Qty
+      <input
+        name="quantity"
+        type="number"
+        min="1"
+        step="1"
+        [(ngModel)]="orderInput.quantity"
+        required
+      />
+    </label>
+    <button type="submit" [disabled]="orderForm.invalid || saving">
+      {{ saving ? 'Adding…' : 'Add order' }}
+    </button>
+  </form>
+
+  <p *ngIf="error" class="orders__error" role="alert">{{ error }}</p>
+  <p *ngIf="loading" class="orders__message">Loading orders…</p>
+  <p *ngIf="!loading && !orders.length" class="orders__message">
+    No orders yet. Add one to get started.
+  </p>
+
+  <ul *ngIf="orders.length" class="order-list">
+    <li *ngFor="let order of orders" class="order-list__item">
+      <div>
+        <strong>{{ order.item }}</strong>
+        <span>{{ order.customerName }} · Qty {{ order.quantity }}</span>
+      </div>
+      <time [attr.datetime]="order.createdAt">
+        {{ order.createdAt | date: 'medium' }}
+      </time>
+    </li>
+  </ul>
+</section>
