@@ -10,6 +10,8 @@
 - Produce component tags and one separate deployment tag for each stack release.
   Build and deploy only after the deployment tag is pushed; do not publish npm
   packages as part of this workflow.
+- Treat each app's `package.json` version as the single source of truth for its
+  Compose image version; do not maintain independent image versions.
 
 ## Reassessment
 
@@ -32,6 +34,17 @@
   the tag-triggered pipeline rather than adopting that flow by default.
 
 ## Implementation
+
+### 0. Dockerize apps
+
+1. Create a `Dockerfile` for each production app:
+   - nestjs-server
+   - frontend
+2. Create a `docker-compose.yml` in the root of the repo that links to both
+   apps. Parameterize each app image tag with its own package version, without
+   a `latest` or hard-coded version fallback. Provide a documented command
+   that reads both versions from the app manifests and supplies them to
+   Compose; missing or invalid versions must fail explicitly.
 
 ### 1. Establish a baseline
 
@@ -62,8 +75,10 @@
    selected convention in CI and validate it with real commit histories.
 4. Validate that Nx's graph-based affectedness and dependent updates produce
    the intended patch for dependency-only app changes, including imports through
-   TypeScript path aliases. If they do not, address graph or versioning
-   integration explicitly rather than assuming `package.json` alone is enough.
+   TypeScript path aliases. Ensure changes to image build inputs also trigger
+   the appropriate app version bump. If these conditions are not met, address
+   graph or versioning integration explicitly rather than assuming
+   `package.json` alone is enough.
 
 ### 3. Create release metadata
 
@@ -87,18 +102,24 @@
 ### 4. Build and deploy the stack
 
 1. Trigger the deployment pipeline only on `deployment/**`, check out the exact
-   tagged commit, and verify the release commit and component versions. Build
-   and push frontend and backend images from that commit.
+   tagged commit, and verify the release commit and component versions. Derive
+   each app's image tag from its `package.json` in that commit. Build and push
+   images for new app versions; reuse the previously published image for an
+   unchanged version rather than overwriting its tag. Fail if an existing
+   version tag does not match the expected immutable image.
 2. Produce an immutable deployment record after image publication, keyed by the
    deployment tag and commit, containing all component versions and exact image
    digests. It cannot be part of the already-tagged commit because the digests
    do not exist yet. Persist it as a durable release artifact before deployment.
-3. Deploy Compose using digest-pinned images and defined database and Redis
-   persistence, health checks, and migration ordering. Record deployment success
-   only after health checks pass.
+3. Supply the manifest-derived app versions to Compose and deploy with the
+   corresponding recorded image digests pinned, preserving both version and
+   digest in the effective image references. Define database and Redis
+   persistence, health checks, and migration ordering. Record deployment
+   success only after health checks pass.
 4. Define safe retries, concurrent deployment prevention, rollback to a prior
-   deployment record, and database migration/backup compatibility. A failed
-   build or deployment must be visible and must not be reported as successful.
+   deployment record and its tagged manifests, and database migration/backup
+   compatibility. A failed build or deployment must be visible and must not be
+   reported as successful.
 
 ## Acceptance checks
 
@@ -111,7 +132,11 @@
 - The deployment tag points to the release commit, triggers exactly one pipeline
   after a multi-component release, and component tags alone do not deploy.
 - The persisted deployment record identifies the tagged commit, every selected
-  component version, and both actual image digests. Compose uses those digests.
+  component version, and both actual image digests. Compose's effective image
+  references contain the corresponding app manifest versions and those digests.
+- Verify distinct app versions, a release changing only one app, missing or
+  invalid manifest versions, immutable image tag conflicts, and rollback to
+  prior manifest versions. No manually maintained Compose version can drift.
 - Exercise no-change releases, tag collisions, retries, deployment failure,
   health checks, persistent data, and rollback before production.
 

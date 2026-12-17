@@ -1,0 +1,16 @@
+.git
+.github
+.angular
+.nx
+node_modules
+dist/*
+!dist/apps/
+dist/apps/*
+!dist/apps/frontend/
+!dist/apps/nestjs-server/
+tmp
+coverage
+*.sqlite
+.env
+.env.*
+!.env.example

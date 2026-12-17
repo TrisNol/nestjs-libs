@@ -53,6 +53,9 @@
       "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
+      "options": {
+        "proxyConfig": "apps/frontend/proxy.conf.json"
+      },
       "configurations": {
         "production": {
           "buildTarget": "frontend:build:production"

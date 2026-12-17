@@ -1,0 +1,32 @@
+services:
+  frontend:
+    image: nestjs-libs-frontend:${FRONTEND_VERSION:?Run the documented Compose command}
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    ports:
+      - '8080:8080'
+    depends_on:
+      - nestjs-server
+
+  nestjs-server:
+    image: nestjs-libs-server:${NESTJS_SERVER_VERSION:?Run the documented Compose command}
+    build:
+      context: .
+      dockerfile: apps/nestjs-server/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379
+    ports:
+      - '3000:3000'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - sqlite-data:/home/node/app/data
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7.4.7-alpine
+
+volumes:
+  sqlite-data:
